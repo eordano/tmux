@@ -2083,7 +2083,8 @@ grid_unwrap_position(struct grid *gd, u_int *px, u_int *py, u_int wx, u_int wy)
 			yy++;
 		wx = gd->linedata[yy].cellused;
 	} else {
-		while (gd->linedata[yy].flags & GRID_LINE_WRAPPED) {
+		while (yy < ey &&
+		    (gd->linedata[yy].flags & GRID_LINE_WRAPPED)) {
 			if (wx < gd->linedata[yy].cellused)
 				break;
 			wx -= gd->linedata[yy].cellused;
